@@ -29,4 +29,4 @@ Backend and platform engineers who own scheduled jobs; reviewers of a crontab or
 
 ## Success
 
-On the example crontab a reviewer sees within a minute that the 02:30 backup in Europe/Berlin is skipped on 29 March and doubled on 25 October, that four jobs start at 00:00 with a combined weight past the limit, and that the "first Monday" report runs on eleven days a month.
+On the example crontab a reviewer sees within a minute that the 02:30 backup in Europe/Berlin is skipped on 28 March 2027 and doubled on 31 October 2027, that four jobs start at 00:00 with a combined weight past the limit, and that the "first Monday" report runs on ten or eleven days a month.
