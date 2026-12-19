@@ -50,15 +50,6 @@ a {
   text-underline-offset: 3px;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 /* The header band in ink. */
 .topbar {
   position: sticky;
@@ -67,7 +58,7 @@ a {
   display: flex;
   align-items: center;
   gap: var(--s-5);
-  min-height: 56px;
+  min-height: 60px;
   padding: var(--s-2) var(--s-5);
   background: var(--shell);
   color: var(--on-shell);
@@ -219,7 +210,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  padding: var(--s-2) var(--s-3) var(--s-2) var(--s-5);
+  padding: var(--s-1) var(--s-5);
   border-bottom: 1px solid var(--rule);
   background: var(--sheet-2);
 }
@@ -298,6 +289,15 @@ a {
 
 .mono-input {
   font: 400 0.8125rem var(--mono);
+}
+
+.text-input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+strong.mono {
+  font-weight: 600;
 }
 
 .text-input:focus,
@@ -657,7 +657,7 @@ a {
 .line-btn::before {
   content: '';
   position: absolute;
-  inset: -9px -2px;
+  inset: -10px -2px;
 }
 
 .line-btn:hover {
@@ -682,7 +682,7 @@ a {
 }
 
 .year select {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--s-2);
   border: 1px solid var(--ink-3);
   background: var(--sheet);
@@ -762,7 +762,7 @@ a {
 
 .light-code {
   font-weight: 600;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .light-words,
@@ -787,6 +787,11 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
+}
+
+.light-state .is-never {
+  color: var(--red);
+  font-weight: 700;
 }
 
 .light-state .is-clean {
@@ -986,5 +991,13 @@ a {
 
   .panel-head .panel-title {
     padding: 0;
+  }
+
+  .empty-state {
+    padding: var(--s-5) var(--s-4);
+  }
+
+  .footer {
+    padding-inline: var(--s-3);
   }
 }

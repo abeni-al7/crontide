@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T01:18:49+00:00",
+  "title": "Design System: Crontide",
+  "extensions": {
+    "colorMeta": {
+      "shell": {
+        "role": "primary",
+        "displayName": "Chart Ink",
+        "canonical": "#16232e",
+        "oklch": "oklch(25.0% 0.028 245)",
+        "tonalRamp": [
+          "#070c10",
+          "#1e262d",
+          "#38444e",
+          "#546370",
+          "#758492",
+          "#99a7b3",
+          "#c1cbd4",
+          "#eaeff4"
+        ]
+      },
+      "shell-2": {
+        "role": "primary",
+        "displayName": "Chart Ink, Lit",
+        "canonical": "#2a3a48",
+        "oklch": "oklch(34.1% 0.032 245)",
+        "tonalRamp": [
+          "#060c11",
+          "#1d262f",
+          "#364450",
+          "#526473",
+          "#738595",
+          "#97a7b5",
+          "#bfcbd5",
+          "#e9eff5"
+        ]
+      },
+      "shell-tint": {
+        "role": "primary",
+        "displayName": "Ink Tint",
+        "canonical": "#dfe7ed",
+        "oklch": "oklch(92.4% 0.012 240)",
+        "tonalRamp": [
+          "#090b0d",
+          "#222628",
+          "#3d4347",
+          "#5b6267",
+          "#7c8389",
+          "#9fa6ab",
+          "#c5cacd",
+          "#eceff1"
+        ]
+      },
+      "on-shell": {
+        "role": "primary",
+        "displayName": "Band Lettering",
+        "canonical": "#f0f4f7",
+        "oklch": "oklch(96.5% 0.006 240)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#404244",
+          "#5e6264",
+          "#7f8385",
+          "#a2a5a8",
+          "#c7c9cb",
+          "#edefef"
+        ]
+      },
+      "on-shell-2": {
+        "role": "primary",
+        "displayName": "Band Lettering, Dim",
+        "canonical": "#b3c1cc",
+        "oklch": "oklch(80.4% 0.022 241)",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f262b",
+          "#3a444b",
+          "#57636d",
+          "#77848f",
+          "#9ba7b0",
+          "#c2cad1",
+          "#ebeff3"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Red Sector",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 29)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0001",
+          "#800505",
+          "#b0231b",
+          "#d84c3f",
+          "#f57c6d",
+          "#feb4a8",
+          "#fee9e6"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Green Sector",
+        "canonical": "#2f6b3f",
+        "oklch": "oklch(47.6% 0.094 150)",
+        "tonalRamp": [
+          "#001003",
+          "#092d14",
+          "#1c4e2a",
+          "#347044",
+          "#569264",
+          "#80b48b",
+          "#b0d4b6",
+          "#e2f4e5"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#e9eef2",
+        "oklch": "oklch(94.6% 0.008 242)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#3f4345",
+          "#5e6265",
+          "#7e8386",
+          "#a1a5a9",
+          "#c7cacc",
+          "#edeff0"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#fbfcfd",
+        "oklch": "oklch(99.1% 0.002 248)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242525",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet, Shaded",
+        "canonical": "#f0f4f7",
+        "oklch": "oklch(96.5% 0.006 240)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#404244",
+          "#5e6264",
+          "#7f8385",
+          "#a2a5a8",
+          "#c7c9cb",
+          "#edefef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#bfcad3",
+        "oklch": "oklch(83.3% 0.017 242)",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262a",
+          "#3b4349",
+          "#59636b",
+          "#7a848c",
+          "#9da6ae",
+          "#c4cad0",
+          "#ebeff2"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Faint Rule",
+        "canonical": "#dde4ea",
+        "oklch": "oklch(91.5% 0.011 244)",
+        "tonalRamp": [
+          "#090b0d",
+          "#222528",
+          "#3e4347",
+          "#5c6267",
+          "#7d8389",
+          "#a0a6aa",
+          "#c6cacd",
+          "#edeff0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16232e",
+        "oklch": "oklch(25.0% 0.028 245)",
+        "tonalRamp": [
+          "#070c10",
+          "#1e262d",
+          "#38444e",
+          "#546370",
+          "#758492",
+          "#99a7b3",
+          "#c1cbd4",
+          "#eaeff4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink, Second",
+        "canonical": "#41515f",
+        "oklch": "oklch(42.7% 0.031 245)",
+        "tonalRamp": [
+          "#070c11",
+          "#1d262e",
+          "#37444f",
+          "#536372",
+          "#738594",
+          "#98a7b5",
+          "#c0cbd5",
+          "#eaeff4"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink, Third",
+        "canonical": "#586977",
+        "oklch": "oklch(51.2% 0.030 243)",
+        "tonalRamp": [
+          "#070c11",
+          "#1d262e",
+          "#36444f",
+          "#536471",
+          "#738593",
+          "#98a7b4",
+          "#c0cbd4",
+          "#e9eff4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict sentence only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Crontide\" beside its glyph; the empty-state heading uses the same size."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles; the findings count follows in third ink at 400."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Job names and finding titles; tabs use the same size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; intros capped at 75ch, the verdict line at 48ch, the footer at 90ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Entry text, hints, the example story, problems, citation summaries, night captions, footer."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Every bar and ink button."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The legend and the Examples menu descriptions."
+      },
+      "column-head": {
+        "displayName": "Column Head",
+        "purpose": "The heads of the list of lights and of the crowded-minute table, second ink, sentence case."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Grade tags."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "The crontab textarea, inline code, the shared link, entry numbers, table figures."
+      },
+      "data-strong": {
+        "displayName": "Data Strong",
+        "purpose": "The cron line in an entry, run counts, verdict facts, night dates."
+      },
+      "data-small": {
+        "displayName": "Data Small",
+        "purpose": "Line buttons, finding buttons and finding numbers."
+      },
+      "strip-label": {
+        "displayName": "Strip Label",
+        "purpose": "Month names under strips and hours under night figures, set as SVG text. The hour the clock changes is ink at 600; the rest are second ink."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tab-rule",
+        "value": "inset 0 3px 0 var(--ink)",
+        "purpose": "The 3px ink rule on the selected tab. A rule, not elevation; the system has no shadows."
+      }
+    ],
+    "patterns": [
+      {
+        "name": "skipped-mark",
+        "value": "var(--sheet) fill, var(--red) stroke 1.5px, dasharray 3 2",
+        "purpose": "A run that a clock change skips, in strips, night figures and the legend."
+      },
+      {
+        "name": "doubled-mark",
+        "value": "two 3x24px var(--red) bars, 2px apart, on a 10px var(--sheet) patch",
+        "purpose": "A run that can happen twice, in strips and the legend."
+      },
+      {
+        "name": "clock-change",
+        "value": "var(--ink) stroke, dasharray 2 2",
+        "purpose": "The moment the clock changes in a night figure."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve, token --ease."
+      },
+      {
+        "name": "state-change",
+        "value": "160ms",
+        "purpose": "Background and border colour changes on buttons. Nothing moves."
+      },
+      {
+        "name": "jump",
+        "value": "scrollIntoView smooth, block center",
+        "purpose": "Line buttons select the crontab line; remarks and citations scroll to the finding; header Share and Explain scroll to the tabs (block start)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none, scroll behavior auto",
+        "purpose": "prefers-reduced-motion: reduce removes every transition and smooth scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "one-column",
+        "value": "900px"
+      },
+      {
+        "name": "compact",
+        "value": "760px"
+      },
+      {
+        "name": "list-columns",
+        "value": "700px (container width of the list)"
+      },
+      {
+        "name": "strip-12-months",
+        "value": "732px (list width, JS)"
+      },
+      {
+        "name": "strip-6-months",
+        "value": "368px (list width, JS)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bar Button",
+      "kind": "button",
+      "refersTo": "button-bar",
+      "description": "Header actions on the ink band: Examples, Share, Explain, each with a 16px stroke icon.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-btn ds-btn-bar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg> Share</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:0;background:none;color:inherit;font:700 .9375rem/1 var(--sans,'Familjen Grotesk',system-ui,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-btn:focus-visible{outline:2px solid var(--shell,#16232e);outline-offset:2px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}.ds-band{padding:8px 24px;background:var(--shell,#16232e)}.ds-btn-bar{border-color:var(--on-shell-2,#b3c1cc);color:var(--on-shell,#f0f4f7)}.ds-btn-bar:hover:not(:disabled){background:var(--shell-2,#2a3a48)}.ds-btn-bar:focus-visible{outline-color:var(--on-shell,#f0f4f7)}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action inside a panel: Make a link, Copy link, Explain this crontab.",
+      "html": "<button class=\"ds-btn ds-btn-ink\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg> Make a link</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:0;background:none;color:inherit;font:700 .9375rem/1 var(--sans,'Familjen Grotesk',system-ui,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-btn:focus-visible{outline:2px solid var(--shell,#16232e);outline-offset:2px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}.ds-btn-ink{background:var(--ink,#16232e);color:var(--sheet,#fbfcfd)}.ds-btn-ink:hover:not(:disabled){background:var(--shell-2,#2a3a48)}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "line-button",
+      "description": "Jumps to a line of the crontab, or to a finding from a job entry.",
+      "html": "<button class=\"ds-line\">F1</button> <button class=\"ds-line\">line 6</button>",
+      "css": ".ds-line{position:relative;min-height:26px;padding:0 8px;border:1px solid var(--ink-3,#586977);border-radius:0;background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);font:400 .75rem var(--mono,'Sometype Mono',ui-monospace,monospace);cursor:pointer}.ds-line::before{content:'';position:absolute;inset:-9px -2px}.ds-line:hover{border-color:var(--ink,#16232e)}.ds-line:focus-visible{outline:2px solid var(--shell,#16232e);outline-offset:2px}"
+    },
+    {
+      "name": "Crontab Input",
+      "kind": "input",
+      "refersTo": "input-code",
+      "description": "The crontab textarea in mono; border and a 2px ring turn ink on focus.",
+      "html": "<textarea class=\"ds-code\" aria-label=\"Crontab\" spellcheck=\"false\" wrap=\"off\">CRON_TZ=Europe/Berlin\n30 2 * * *    /usr/local/bin/backup --full</textarea>",
+      "css": ".ds-code{box-sizing:border-box;width:100%;height:120px;padding:12px;border:1px solid var(--ink-3,#586977);border-radius:0;background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);font:400 .8125rem/1.6 var(--mono,'Sometype Mono',ui-monospace,monospace);resize:vertical}.ds-code:focus{border-color:var(--ink,#16232e);outline:2px solid var(--ink,#16232e);outline-offset:0}"
+    },
+    {
+      "name": "The List of Lights",
+      "kind": "custom",
+      "refersTo": "light-entry",
+      "description": "Signature: a numbered job entry with its cron line, words, count and remarks, its year strip (half a year here) and the night figure of a clock change.",
+      "html": "<ol class=\"ds-lights\"><li class=\"ds-light\"><span class=\"ds-n\">1</span><div><h3>backup</h3><p class=\"ds-cron\">30 2 * * *</p></div><p class=\"ds-count\"><strong>365</strong> runs</p><p class=\"ds-words\">at 02:30 every day<span>Europe/Berlin</span></p><p class=\"ds-rem\"><button class=\"ds-line\">F1</button><button class=\"ds-line\">line 6</button></p><div class=\"ds-wide\"><svg width=\"368\" height=\"41\" role=\"img\" aria-label=\"backup runs every day, January to June; skipped on 28 Mar 2027.\"><line class=\"ds-m\" x1=\"0\" x2=\"362\" y1=\"22.5\" y2=\"22.5\"/><line class=\"ds-m\" x1=\"0.5\" x2=\"0.5\" y1=\"23\" y2=\"39\"/><text x=\"5\" y=\"37\">Jan</text><line class=\"ds-m\" x1=\"62.5\" x2=\"62.5\" y1=\"23\" y2=\"39\"/><text x=\"67\" y=\"37\">Feb</text><line class=\"ds-m\" x1=\"118.5\" x2=\"118.5\" y1=\"23\" y2=\"39\"/><text x=\"123\" y=\"37\">Mar</text><line class=\"ds-m\" x1=\"180.5\" x2=\"180.5\" y1=\"23\" y2=\"39\"/><text x=\"185\" y=\"37\">Apr</text><line class=\"ds-m\" x1=\"240.5\" x2=\"240.5\" y1=\"23\" y2=\"39\"/><text x=\"245\" y=\"37\">May</text><line class=\"ds-m\" x1=\"302.5\" x2=\"302.5\" y1=\"23\" y2=\"39\"/><text x=\"307\" y=\"37\">Jun</text><rect class=\"ds-run\" x=\"0\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"2\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"4\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"6\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"8\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"10\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"12\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"14\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"16\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"18\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"20\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"22\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"24\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"26\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"28\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"30\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"32\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"34\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"36\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"38\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"40\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"42\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"44\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"46\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"48\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"50\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"52\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"54\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"56\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"58\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"60\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"62\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"64\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"66\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"68\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"70\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"72\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"74\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"76\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"78\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"80\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"82\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"84\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"86\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"88\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"90\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"92\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"94\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"96\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"98\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"100\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"102\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"104\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"106\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"108\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"110\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"112\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"114\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"116\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"118\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"120\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"122\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"124\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"126\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"128\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"130\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"132\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"134\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"136\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"138\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"140\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"142\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"144\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"146\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"148\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"150\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"152\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"154\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"156\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"158\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"160\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"162\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"164\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"166\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"168\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"170\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"174\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"176\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"178\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"180\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"182\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"184\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"186\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"188\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"190\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"192\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"194\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"196\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"198\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"200\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"202\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"204\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"206\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"208\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"210\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"212\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"214\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"216\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"218\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"220\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"222\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"224\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"226\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"228\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"230\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"232\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"234\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"236\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"238\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"240\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"242\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"244\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"246\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"248\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"250\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"252\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"254\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"256\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"258\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"260\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"262\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"264\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"266\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"268\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"270\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"272\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"274\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"276\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"278\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"280\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"282\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"284\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"286\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"288\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"290\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"292\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"294\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"296\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"298\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"300\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"302\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"304\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"306\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"308\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"310\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"312\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"314\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"316\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"318\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"320\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"322\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"324\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"326\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"328\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"330\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"332\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"334\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"336\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"338\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"340\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"342\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"344\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"346\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"348\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"350\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"352\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"354\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"356\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"358\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-run\" x=\"360\" y=\"5\" width=\"1\" height=\"17\"/><rect class=\"ds-skip\" x=\"169.5\" y=\"1.5\" width=\"6\" height=\"23\"/></svg></div><div class=\"ds-wide\"><figure class=\"ds-night\"><figcaption><strong>28 Mar 2027</strong> 02:30 never shows on the clock</figcaption><svg viewBox=\"0 0 320 74\" width=\"320\" height=\"74\" role=\"img\" aria-label=\"Europe/Berlin, 28 Mar 2027: the clock goes forward 60 minutes, so 02:30 never shows on the clock.\"><line class=\"ds-ax\" x1=\"22\" x2=\"298\" y1=\"44.5\" y2=\"44.5\"/><line class=\"ds-ax\" x1=\"22\" x2=\"22\" y1=\"44\" y2=\"50\"/><text x=\"22\" y=\"64\" text-anchor=\"middle\">23:00</text><line class=\"ds-ax\" x1=\"68\" x2=\"68\" y1=\"44\" y2=\"50\"/><text x=\"68\" y=\"64\" text-anchor=\"middle\">00:00</text><line class=\"ds-ax\" x1=\"114\" x2=\"114\" y1=\"44\" y2=\"50\"/><text x=\"114\" y=\"64\" text-anchor=\"middle\">01:00</text><line class=\"ds-ax\" x1=\"160\" x2=\"160\" y1=\"44\" y2=\"50\"/><text class=ds-chg x=\"160\" y=\"64\" text-anchor=\"middle\">03:00</text><line class=\"ds-ax\" x1=\"206\" x2=\"206\" y1=\"44\" y2=\"50\"/><text x=\"206\" y=\"64\" text-anchor=\"middle\">04:00</text><line class=\"ds-ax\" x1=\"252\" x2=\"252\" y1=\"44\" y2=\"50\"/><text x=\"252\" y=\"64\" text-anchor=\"middle\">05:00</text><line class=\"ds-ax\" x1=\"298\" x2=\"298\" y1=\"44\" y2=\"50\"/><text x=\"298\" y=\"64\" text-anchor=\"middle\">06:00</text><line class=\"ds-cl\" x1=\"160\" x2=\"160\" y1=\"6\" y2=\"50\"/><text class=\"ds-note\" x=\"170\" y=\"14\">forward 1 h</text><rect class=\"ds-skip\" x=\"156\" y=\"22\" width=\"8\" height=\"21\"/></svg></figure></div></li><li class=\"ds-light\"><span class=\"ds-n\">2</span><div><h3>export-orders.sh</h3><p class=\"ds-cron\">0 0 * * *</p></div><p class=\"ds-count\"><strong>365</strong> runs</p><p class=\"ds-words\">at 00:00 every day<span>UTC</span></p><p class=\"ds-rem\"><span class=\"ds-clean\">Runs clean</span><button class=\"ds-line\">line 9</button></p></li></ol>",
+      "css": ".ds-line{position:relative;min-height:26px;padding:0 8px;border:1px solid var(--ink-3,#586977);border-radius:0;background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);font:400 .75rem var(--mono,'Sometype Mono',ui-monospace,monospace);cursor:pointer}.ds-line::before{content:'';position:absolute;inset:-9px -2px}.ds-line:hover{border-color:var(--ink,#16232e)}.ds-line:focus-visible{outline:2px solid var(--shell,#16232e);outline-offset:2px}.ds-lights{margin:0;padding:0 24px;list-style:none;border:1px solid var(--rule,#bfcad3);background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);font:400 .9375rem/1.5 var(--sans,'Familjen Grotesk',system-ui,sans-serif)}.ds-light{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;align-items:start;gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--rule,#bfcad3)}.ds-light:last-child{border-bottom:0}.ds-light p,.ds-light h3{margin:0}.ds-light h3{font-size:1rem;font-weight:700}.ds-n{color:var(--ink-3,#586977);font:400 .8125rem/1.5rem var(--mono,'Sometype Mono',ui-monospace,monospace)}.ds-cron,.ds-count strong,.ds-night strong{font-family:var(--mono,'Sometype Mono',ui-monospace,monospace);font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums}.ds-words,.ds-rem{grid-column:2/-1}.ds-words span{display:block;color:var(--ink-2,#41515f)}.ds-rem{display:flex;flex-wrap:wrap;gap:8px}.ds-clean{color:var(--green,#2f6b3f);font-weight:700}.ds-wide{grid-column:1/-1}.ds-wide svg{display:block;max-width:100%;overflow:visible}.ds-wide text{fill:var(--ink-2,#41515f);font:400 11px var(--mono,'Sometype Mono',ui-monospace,monospace)}.ds-m{stroke:var(--rule,#bfcad3)}.ds-run{fill:var(--ink,#16232e)}.ds-skip{fill:var(--sheet,#fbfcfd);stroke:var(--red,#b3261e);stroke-width:1.5;stroke-dasharray:3 2}.ds-night{box-sizing:border-box;max-width:400px;margin:0;padding:12px;border:1px solid var(--rule,#bfcad3);background:var(--sheet-2,#f0f4f7)}.ds-night svg{margin-top:8px;height:auto}.ds-ax{stroke:var(--ink-3,#586977)}.ds-cl{stroke:var(--ink,#16232e);stroke-dasharray:2 2}.ds-night text.ds-note{fill:var(--ink,#16232e)}.ds-night text.ds-chg{fill:var(--ink,#16232e);font-weight:600}"
+    },
+    {
+      "name": "Verdict Band",
+      "kind": "card",
+      "refersTo": "verdict-band",
+      "description": "2px ink frame: the verdict sentence, a line naming the jobs, and three facts in mono.",
+      "html": "<section class=\"ds-verdict\"><div class=\"ds-vt\"><h2>Some runs will not happen when you expect</h2><p>backup is skipped on 28 Mar 2027 and can run twice on 31 Oct 2027; first-monday-report runs on 124 days.</p></div><dl class=\"ds-facts\"><div><dt>Runs in 2027</dt><dd>53,779</dd></div><div><dt>Clock changes that touch a run</dt><dd>28 Mar 2027, 31 Oct 2027</dd></div><div><dt>Findings</dt><dd>5</dd></div></dl></section>",
+      "css": ".ds-verdict{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border:2px solid var(--ink,#16232e);background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);font:400 1rem/1.5 var(--sans,'Familjen Grotesk',system-ui,sans-serif)}.ds-vt{display:grid;align-content:center;gap:8px;padding:24px}.ds-vt h2{margin:0;font-size:clamp(1.5rem,1.1rem + 1vw,2.125rem);font-weight:700;line-height:1.15;text-wrap:balance}.ds-vt p{margin:0;max-width:48ch;color:var(--ink-2,#41515f)}.ds-facts{display:grid;align-content:center;margin:0;padding:12px 24px;border-left:1px solid var(--rule,#bfcad3)}.ds-facts div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule-2,#dde4ea)}.ds-facts div:last-child{border-bottom:0}.ds-facts dt{color:var(--ink-2,#41515f)}.ds-facts dd{margin:0;font:600 .8125rem var(--mono,'Sometype Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Finding",
+      "kind": "card",
+      "refersTo": "finding-lit",
+      "description": "A finding row as lit from a remark or citation: number, grade, line, title, reason and fix.",
+      "html": "<div class=\"ds-finding\"><p class=\"ds-fh\"><span class=\"ds-fn\">F1</span><span class=\"ds-grade ds-g-miss\">Not as expected</span><button class=\"ds-line\">line 6</button></p><h3>backup is skipped when clocks go forward in Europe/Berlin</h3><p class=\"ds-why\">28 Mar 2027 02:30 does not exist on the clock.</p><p><strong>Fix.</strong> Move it out of the hour that changes, or schedule it in UTC.</p></div>",
+      "css": ".ds-grade{display:inline-block;padding:0 8px;border:1px solid var(--ink,#16232e);border-radius:0;font:700 .8125rem/1.5 var(--sans,'Familjen Grotesk',system-ui,sans-serif);color:var(--ink,#16232e)}.ds-g-miss{border-color:var(--red,#b3261e);background:var(--red,#b3261e);color:var(--paper,#ffffff)}.ds-line{position:relative;min-height:26px;padding:0 8px;border:1px solid var(--ink-3,#586977);border-radius:0;background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);font:400 .75rem var(--mono,'Sometype Mono',ui-monospace,monospace);cursor:pointer}.ds-line::before{content:'';position:absolute;inset:-9px -2px}.ds-line:hover{border-color:var(--ink,#16232e)}.ds-line:focus-visible{outline:2px solid var(--shell,#16232e);outline-offset:2px}.ds-finding{display:grid;gap:4px;margin:6px;padding:12px 0;background:var(--shell-tint,#dfe7ed);outline:2px solid var(--ink,#16232e);outline-offset:4px;color:var(--ink,#16232e);font:400 1rem/1.5 var(--sans,'Familjen Grotesk',system-ui,sans-serif)}.ds-finding p,.ds-finding h3{margin:0}.ds-finding h3{font-size:1rem;font-weight:700}.ds-fh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ds-fn{color:var(--ink-3,#586977);font:400 .75rem var(--mono,'Sometype Mono',ui-monospace,monospace)}.ds-why{color:var(--ink-2,#41515f)}"
+    },
+    {
+      "name": "Grade Tag",
+      "kind": "chip",
+      "refersTo": "grade-misses",
+      "description": "A finding grade in words: red filled only for Not as expected; outlined ink for Overlaps and Crowded.",
+      "html": "<span class=\"ds-grade ds-g-miss\">Not as expected</span> <span class=\"ds-grade\">Overlaps</span> <span class=\"ds-grade\">Crowded</span>",
+      "css": ".ds-grade{display:inline-block;padding:0 8px;border:1px solid var(--ink,#16232e);border-radius:0;font:700 .8125rem/1.5 var(--sans,'Familjen Grotesk',system-ui,sans-serif);color:var(--ink,#16232e)}.ds-g-miss{border-color:var(--red,#b3261e);background:var(--red,#b3261e);color:var(--paper,#ffffff)}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Share and Explain: two full-width tabs, the selected one marked by a 3px inset ink rule.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\" class=\"ds-on\">Share</button><button role=\"tab\" aria-selected=\"false\">Explain</button></div>",
+      "css": ".ds-tabs{display:flex;border:1px solid var(--rule,#bfcad3)}.ds-tabs button{flex:1;min-height:44px;border:0;border-radius:0;background:var(--sheet-2,#f0f4f7);color:var(--ink-2,#41515f);font:700 1rem var(--sans,'Familjen Grotesk',system-ui,sans-serif);cursor:pointer}.ds-tabs button+button{border-left:1px solid var(--rule,#bfcad3)}.ds-tabs button.ds-on{background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);box-shadow:inset 0 3px 0 var(--ink,#16232e)}.ds-tabs button:focus-visible{outline:2px solid var(--shell,#16232e);outline-offset:2px}"
+    },
+    {
+      "name": "Examples Menu",
+      "kind": "nav",
+      "refersTo": "menu",
+      "description": "Examples dropdown under the header: a sheet with a 1px ink border; items tint on hover and focus.",
+      "html": "<ul class=\"ds-menu\"><li><button><strong>The same jobs, fixed</strong><span>Backup moved to UTC, midnight jobs spread out, the report checks the date itself, and the sync holds a lock.</span></button></li><li><button><strong>Teams in three zones</strong><span>Three offices each send a digest at a local time that looks different, and in winter all three land on 14:00 UTC.</span></button></li></ul>",
+      "css": ".ds-menu{width:min(380px,90vw);margin:0;padding:4px 0;list-style:none;border:1px solid var(--ink,#16232e);background:var(--sheet,#fbfcfd);color:var(--ink,#16232e);font:400 1rem/1.5 var(--sans,'Familjen Grotesk',system-ui,sans-serif)}.ds-menu button{display:grid;gap:4px;width:100%;padding:12px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ds-menu button span{color:var(--ink-2,#41515f);font-size:.875rem}.ds-menu button:hover,.ds-menu button:focus-visible{background:var(--shell-tint,#dfe7ed)}.ds-menu button:focus-visible{outline:2px solid var(--shell,#16232e);outline-offset:-2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The List of Lights",
+    "overview": "Crontide treats a crontab as a list of lights. Every lighthouse is known by its characteristic, a rhythm written as a short code, and a navigator reads the whole coast's list at once to know which light is which. Cron lines are characteristics for jobs. The page prints the crontab that way: each job is a numbered entry with its name, its cron line, its zone, its runs in the year, and under them a strip of the whole year in which a missing flash or a double flash is drawn on the date it happens.\n\nThe world is the printed list: pale chart-blue paper, near-white sheets in 1px rules, ink, and an ink band across the top. Words are Familjen Grotesk; schedules, dates, counts and line numbers are Sometype Mono. The page is dense and operational and recomputes as the engineer types. It refuses the category default for this problem, a calendar heatmap: a day is a tick on a line, never a shaded cell.\n\nColour is used the way lights use it. An ordinary run is a plain ink mark on paper. The red sector is for runs that will not happen as expected, and the green sector is for a job that runs clean. Nothing else on the page has a hue of its own, and every coloured state also says its word.",
+    "keyCharacteristics": [
+      "Ink header band; pale chart-blue ground; near-white sheet panels with 1px rules; square corners everywhere.",
+      "The list of lights: numbered entries in ruled columns, each with a year strip at one whole-pixel scale shared by every job.",
+      "Marks told apart by shape first: thin tick, solid bar, short tick, dashed box, double bar.",
+      "A small night figure for each clock change that touches a run, on an axis of real hours.",
+      "Two faces with fixed roles: Familjen Grotesk for words, Sometype Mono for schedules, dates and figures.",
+      "Red for runs that go wrong, green for the words \"Runs clean\", and no other hue.",
+      "No shadows, no gradients, no rounded corners."
+    ],
+    "rules": [
+      {
+        "name": "The Red Sector Rule",
+        "body": "Red means a run that will not happen as expected: skipped, doubled, on days nobody meant, or never. Jobs that overlap or crowd a minute still run, so they are ink. Problems reading the crontab and errors are ink too, told by their words.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Sector Rule",
+        "body": "Green appears only as the words \"Runs clean\" beside a job with no findings. The verdict, buttons, ticks and confirmations are never green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word Beside It Rule",
+        "body": "No colour tells a state alone. Every mark drawn has its legend entry in words, each skipped or doubled run touched by a clock change is named in its night figure, and every finding carries its grade in words.",
+        "section": "colors"
+      },
+      {
+        "name": "The Characteristic Rule",
+        "body": "Every schedule, date, count, hour and line number is Sometype Mono; every sentence Crontide writes is Familjen Grotesk. The cron line is set directly under the job's name, as a light's characteristic is.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loaded Weights Rule",
+        "body": "Familjen Grotesk is loaded at 400 and 700, Sometype Mono at 400 and 600. Rank inside mono is 400 against 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Label Size Rule",
+        "body": "All lettering inside strips and night figures is 11px mono. Rank there comes from weight, ink and rule, never from size.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Scale Rule",
+        "body": "Every job's strip uses the same scale, a whole number of pixels per day and never fewer than 2. A narrow list gets more rows, not thinner days: twelve months in a row at 732px of list width, six at 368px, three below that.",
+        "section": "layout"
+      },
+      {
+        "name": "The Real Hours Rule",
+        "body": "A night figure's axis is elapsed time, six hours centred on the clock change. The local clock labels jump or repeat; the spacing does not.",
+        "section": "layout"
+      },
+      {
+        "name": "The Seams Not Shadows Rule",
+        "body": "Sections are separated by 1px rules and tone (sheet against sheet-2), never by shadow or lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Missing Flash Rule",
+        "body": "A skipped run is an empty dashed outline where the tick would be and a doubled run is a pair of bars. With the colours removed, the strip still reads.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do print each job as a numbered entry with its cron line directly under its name.",
+      "Do draw every strip on the page at the same whole-pixel scale, and add rows when the list is narrow.",
+      "Do draw a skipped run as an empty dashed red box and a doubled run as two red bars, on their own dates.",
+      "Do keep red for runs that will not happen as expected, with words beside every use.",
+      "Do keep green for \"Runs clean\" alone.",
+      "Do set schedules, dates, counts and line numbers in Sometype Mono at 400 or 600, a step below the surrounding text.",
+      "Do name the zone beside a schedule, and UTC at the head of the crowded minutes.",
+      "Do keep every corner square and rules 1px (2px for the verdict frame and focus)."
+    ],
+    "donts": [
+      "Don't draw the year as a calendar heatmap or shade a day by how many runs it has.",
+      "Don't stretch or squeeze one job's strip to fit its own data.",
+      "Don't use red for overlaps, crowded minutes, crontab problems or errors; those are ink, told by their words.",
+      "Don't colour the verdict band, buttons or confirmations green.",
+      "Don't add shadows, gradients or rounded corners; the inset 3px rule on the selected tab is a rule.",
+      "Don't ask Sometype Mono for 700 or Familjen Grotesk for anything but 400 and 700."
+    ]
+  }
+}

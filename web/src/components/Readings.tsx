@@ -9,7 +9,7 @@ export function VerdictBand({ report }: { report: Report }) {
   const runs = report.runs.reduce((n, r) => n + r.at.length, 0)
   const dates = [...new Set(report.runs.flatMap((r) => r.gaps.map((g) => g.wall.slice(0, 10))))].sort()
   return (
-    <section className={`panel verdict is-${report.verdict}`} aria-labelledby="verdict-h">
+    <section className="panel verdict" aria-labelledby="verdict-h">
       <div className="verdict-text">
         <h2 id="verdict-h">{v.title}</h2>
         <p>{verdictLine(report)}</p>

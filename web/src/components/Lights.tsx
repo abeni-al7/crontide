@@ -51,6 +51,7 @@ const LEGEND: [DayKind, string][] = [
 ]
 
 function Legend({ kinds }: { kinds: Set<DayKind> }) {
+  if (!LEGEND.some(([k]) => kinds.has(k))) return null
   return (
     <ul className="legend">
       {LEGEND.filter(([k]) => kinds.has(k)).map(([k, label]) => (
@@ -116,6 +117,7 @@ function Light({ n, job, runs, days, year, width, cites, onFinding, onLine }: Li
         {runs.at.length === 1 ? 'run' : 'runs'}
       </p>
       <p className="light-state">
+        {runs.at.length === 0 && <span className="is-never">Never runs</span>}
         {cites.length ? (
           cites.map((c) => (
             <button key={c} type="button" className="line-btn mono" onClick={() => onFinding(c)} aria-label={`Finding ${c} for ${job.name}`}>
