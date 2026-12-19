@@ -13,6 +13,8 @@ export interface Report {
   peaks: Peak[]
   findings: Finding[]
   problems: Problem[]
+  /** Lines with @reboot, which have no schedule to check. */
+  reboots: number[]
   verdict: Verdict
 }
 
@@ -27,19 +29,19 @@ export const VERDICT_TEXT: Record<Verdict, { title: string; line: string }> = {
 export const TOTAL_RUNS = 6_000_000
 
 export function analyze(text: string, year: number): Report {
-  const { jobs, problems } = readCrontab(text)
-  if (problems.length || !jobs.length) return { year, jobs, runs: [], peaks: [], findings: [], problems, verdict: 'empty' }
+  const { jobs, problems, reboots } = readCrontab(text)
+  if (problems.length || !jobs.length) return { year, reboots, jobs, runs: [], peaks: [], findings: [], problems, verdict: 'empty' }
   const runs: Runs[] = []
   let total = 0
   for (const j of jobs) {
     const r = yearOfRuns(j.cron, j.zone, year)
     total += r.at.length
     if (total > TOTAL_RUNS)
-      return { year, jobs, runs: [], peaks: [], findings: [], problems: [{ line: j.line, message: `These jobs run more than ${TOTAL_RUNS / 1e6} million times a year together. Check the every-minute jobs separately.` }], verdict: 'empty' }
+      return { year, reboots, jobs, runs: [], peaks: [], findings: [], problems: [{ line: j.line, message: `These jobs run more than ${TOTAL_RUNS / 1e6} million times a year together. Check the every-minute jobs separately.` }], verdict: 'empty' }
     runs.push(r)
   }
   const crowds = peaks(jobs, runs)
   const fs = findings(jobs, runs, crowds)
   const verdict: Verdict = fs.some((f) => f.level === 'misses') ? 'misses' : fs.some((f) => f.level === 'clash') ? 'clash' : 'clean'
-  return { year, jobs, runs, peaks: crowds, findings: fs, problems, verdict }
+  return { year, reboots, jobs, runs, peaks: crowds, findings: fs, problems, verdict }
 }

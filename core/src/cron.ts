@@ -47,7 +47,7 @@ function value(token: string, spec: (typeof SPECS)[number]): number {
   }
   if (!/^\d+$/.test(t)) throw new CronError(`"${token}" is not a valid ${spec.name}.`)
   const n = Number(t)
-  if (n < spec.min || n > spec.max) throw new CronError(`${spec.name} ${n} is outside ${spec.min} to ${spec.max}.`)
+  if (n < spec.min || n > spec.max) throw new CronError(`${spec.name[0]!.toUpperCase()}${spec.name.slice(1)} ${n} is outside ${spec.min} to ${spec.max}.`)
   return n
 }
 

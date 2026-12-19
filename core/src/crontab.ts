@@ -22,6 +22,13 @@ export interface Problem {
   message: string
 }
 
+export interface Crontab {
+  jobs: Job[]
+  problems: Problem[]
+  /** Lines with @reboot: valid, but they run at start-up and have no year to check. */
+  reboots: number[]
+}
+
 export const INPUT_LIMIT = 100_000
 export const JOB_LIMIT = 200
 
@@ -30,10 +37,11 @@ function duration(v: string): number | null {
   return m ? Number(m[1]) * { s: 1, m: 60, h: 3600 }[m[2] as 's' | 'm' | 'h'] : null
 }
 
-export function readCrontab(text: string, defaultZone = 'UTC'): { jobs: Job[]; problems: Problem[] } {
+export function readCrontab(text: string, defaultZone = 'UTC'): Crontab {
   const jobs: Job[] = []
   const problems: Problem[] = []
-  if (text.length > INPUT_LIMIT) return { jobs, problems: [{ line: 1, message: `The crontab is over ${INPUT_LIMIT / 1000} KB.` }] }
+  const reboots: number[] = []
+  if (text.length > INPUT_LIMIT) return { jobs, reboots, problems: [{ line: 1, message: `The crontab is over ${INPUT_LIMIT / 1000} KB.` }] }
   let zone = defaultZone
   let full = false
   text.replace(/\r/g, '').split('\n').forEach((raw, i) => {
@@ -47,6 +55,10 @@ export function readCrontab(text: string, defaultZone = 'UTC'): { jobs: Job[]; p
       return
     }
     if (/^[A-Za-z_][A-Za-z0-9_]*\s*=/.test(trimmed)) return
+    if (/^@reboot\s/i.test(trimmed)) {
+      reboots.push(line)
+      return
+    }
     if (jobs.length >= JOB_LIMIT) {
       if (!full) problems.push({ line, message: `A crontab can hold up to ${JOB_LIMIT} jobs here; split it to check the rest.` })
       full = true
@@ -70,7 +82,7 @@ export function readCrontab(text: string, defaultZone = 'UTC'): { jobs: Job[]; p
       else throw e
     }
   })
-  return { jobs, problems }
+  return { jobs, problems, reboots }
 }
 
 /** Split "schedule command # note" at the last unquoted " #". */

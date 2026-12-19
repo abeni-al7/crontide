@@ -13,6 +13,8 @@ export interface Finding {
   detail: string
   fix: string
   line: number
+  /** Every line it concerns, when more than one. */
+  lines?: number[]
 }
 
 export interface Peak {
@@ -106,7 +108,7 @@ export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs,
         level: 'misses',
         title: `${job.name} runs when either day field matches, not both`,
         detail: `With day of month and day of week both set, cron runs on any day that matches either one: ${r.days} days a year here.`,
-        fix: 'Keep one day field and check the other inside the job, for example [ "$(date +%d)" -le 7 ] for the first week.',
+        fix: 'Keep one day field and check the other inside the job, for example `[ "$(date +%d)" -le 7 ]` for the first week.',
         line: job.line,
       })
     if (job.takes !== null && r.at.length > 1) {
@@ -118,7 +120,7 @@ export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs,
           level: 'clash',
           title: `${job.name} takes longer than the gap to its next run`,
           detail: `It takes about ${span(job.takes)}, and the shortest gap between runs is ${span(gap)}, so runs pile up unless something stops the second one.`,
-          fix: 'Run it less often, or guard it with a lock (flock -n) so a run starts only when the last one finished.',
+          fix: 'Run it less often, or guard it with a lock (`flock -n`) so a run starts only when the last one finished.',
           line: job.line,
         })
     }
@@ -131,6 +133,7 @@ export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs,
       detail: `${p.jobs.map((j) => j.name).join(', ')} start in the same minute, with a combined weight of ${p.weight}.`,
       fix: `Spread them out: move the lighter ones a few minutes later.`,
       line: p.jobs[0]!.line,
+      lines: p.jobs.map((j) => j.line),
     })
   return out
 }

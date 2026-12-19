@@ -26,3 +26,10 @@ CRON_TZ=UTC
     expect(problems.map((p) => p.line)).toEqual([1, 2, 3])
   })
 })
+
+it('sets @reboot lines aside instead of refusing the crontab', () => {
+  const r = readCrontab('@reboot /opt/warm.sh\n0 3 * * * /opt/job.sh\n')
+  expect(r.problems).toEqual([])
+  expect(r.reboots).toEqual([1])
+  expect(r.jobs.map((j) => j.name)).toEqual(['job.sh'])
+})

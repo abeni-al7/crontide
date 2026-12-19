@@ -17,13 +17,13 @@ SHELL=/bin/sh
 MAILTO=ops@example.com
 
 CRON_TZ=Europe/Berlin
-30 2 * * *    /usr/local/bin/backup --full        # name=backup weight=5 takes=40m
+30 2 * * *    /usr/local/bin/backup --full  # name=backup weight=5 takes=40m
 
 CRON_TZ=UTC
-0 0 * * *     /opt/jobs/export-orders.sh          # weight=2 takes=10m
-0 0 * * *     /opt/jobs/cleanup-sessions.sh       # weight=2
-0 0 1-7 * 1   /opt/jobs/monthly-report.sh         # name=first-monday-report weight=1
-*/10 * * * *  /opt/jobs/sync-inventory.sh         # takes=15m
+0 0 * * *     /opt/jobs/export-orders.sh  # weight=2 takes=10m
+0 0 * * *     /opt/jobs/cleanup-sessions.sh  # weight=2
+0 0 1-7 * 1   /opt/jobs/monthly-report.sh  # name=first-monday-report weight=1
+*/10 * * * *  /opt/jobs/sync-inventory.sh  # takes=15m
 `,
   },
   {
@@ -34,11 +34,11 @@ CRON_TZ=UTC
 SHELL=/bin/sh
 
 CRON_TZ=UTC
-40 1 * * *    /usr/local/bin/backup --full        # name=backup weight=5 takes=40m
-0 0 * * *     /opt/jobs/export-orders.sh          # weight=2 takes=10m
-20 0 * * *    /opt/jobs/cleanup-sessions.sh       # weight=2
+40 1 * * *    /usr/local/bin/backup --full  # name=backup weight=5 takes=40m
+0 0 * * *     /opt/jobs/export-orders.sh  # weight=2 takes=10m
+20 0 * * *    /opt/jobs/cleanup-sessions.sh  # weight=2
 0 9 * * 1     [ "$(date +\\%d)" -le 7 ] && /opt/jobs/monthly-report.sh  # name=first-monday-report
-*/20 * * * *  flock -n /tmp/sync.lock /opt/jobs/sync-inventory.sh       # name=sync-inventory takes=15m
+*/20 * * * *  flock -n /tmp/sync.lock /opt/jobs/sync-inventory.sh  # name=sync-inventory takes=15m
 `,
   },
   {
@@ -47,14 +47,14 @@ CRON_TZ=UTC
     story: 'Three offices each send a digest at a local time that looks different, and all three land on 14:00 UTC for most of the year. New York also rotates logs at 02:00.',
     text: `# Morning digests per office.
 CRON_TZ=America/New_York
-0 9 * * 1-5   /opt/digest.sh --office nyc          # name=digest-nyc weight=2
-0 2 * * *     /opt/rotate-logs.sh                  # name=rotate-nyc
+0 9 * * 1-5   /opt/digest.sh --office nyc  # name=digest-nyc weight=2
+0 2 * * *     /opt/rotate-logs.sh  # name=rotate-nyc
 
 CRON_TZ=Europe/London
-0 14 * * 1-5  /opt/digest.sh --office ldn          # name=digest-ldn weight=2
+0 14 * * 1-5  /opt/digest.sh --office ldn  # name=digest-ldn weight=2
 
 CRON_TZ=Asia/Kolkata
-30 19 * * 1-5 /opt/digest.sh --office blr          # name=digest-blr weight=2
+30 19 * * 1-5 /opt/digest.sh --office blr  # name=digest-blr weight=2
 `,
   },
 ]
