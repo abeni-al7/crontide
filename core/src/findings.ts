@@ -30,29 +30,51 @@ const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${St
 
 const span = (s: number) => (s < 3600 ? `${Math.round(s / 60)} min` : `${+(s / 3600).toFixed(1)} h`)
 
-/** Minutes of the UTC day where jobs start together on the same day, with their combined weight. */
+const MINUTE = 60_000
+
+/** Minutes of the UTC day where jobs start together on the same day, with their combined weight at the worst. */
 export function peaks(jobs: Job[], runs: Runs[]): Peak[] {
-  const byInstant = new Map<number, Set<number>>()
+  const busy = runs.filter((r) => r.at.length)
+  if (busy.length < 2) return []
+  const base = Math.min(...busy.map((r) => r.at[0]!))
+  const size = (Math.max(...busy.map((r) => r.at.at(-1)!)) - base) / MINUTE + 1
+  const count = new Uint16Array(size)
+  const weight = new Float64Array(size)
   runs.forEach((r, k) => {
     for (const t of r.at) {
-      const s = byInstant.get(t) ?? new Set()
-      s.add(k)
-      byInstant.set(t, s)
+      const i = (t - base) / MINUTE
+      count[i]!++
+      weight[i]! += jobs[k]!.weight
     }
   })
-  const best = new Map<number, Peak>()
-  for (const [t, ks] of byInstant) {
-    if (ks.size < 2) continue
-    const list = [...ks].map((k) => jobs[k]!)
-    const weight = list.reduce((n, j) => n + j.weight, 0)
-    const minute = Math.floor((t % 86_400_000) / 60_000)
-    const prev = best.get(minute)
-    if (!prev || weight > prev.weight) best.set(minute, { minute, jobs: list, weight })
+  const worst = new Map<number, number>()
+  for (let i = 0; i < size; i++) {
+    if (count[i]! < 2) continue
+    const minute = (base / MINUTE + i) % 1440
+    const prev = worst.get(minute)
+    if (prev === undefined || weight[i]! > weight[prev]!) worst.set(minute, i)
   }
-  return [...best.values()].sort((a, b) => b.weight - a.weight || a.minute - b.minute)
+  return [...worst]
+    .map(([minute, i]) => ({ minute, jobs: jobs.filter((_, k) => includes(runs[k]!.at, base + i * MINUTE)), weight: weight[i]! }))
+    .sort((a, b) => b.weight - a.weight || a.minute - b.minute)
 }
 
-export function findings(jobs: Job[], runs: Runs[]): Finding[] {
+/** Binary search: a year of runs is sorted and can hold half a million entries. */
+function includes(at: number[], t: number): boolean {
+  let [lo, hi] = [0, at.length - 1]
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    if (at[mid] === t) return true
+    if (at[mid]! < t) lo = mid + 1
+    else hi = mid - 1
+  }
+  return false
+}
+
+/** Findings show the strongest few crowds; the rest are in the report. */
+export const isCrowd = (p: Peak) => p.jobs.length >= PEAK_JOBS && p.weight >= PEAK_WEIGHT
+
+export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs, runs)): Finding[] {
   const out: Finding[] = []
   jobs.forEach((job, k) => {
     const r = runs[k]!
@@ -66,7 +88,7 @@ export function findings(jobs: Job[], runs: Runs[]): Finding[] {
         level: 'misses',
         title: `${job.name} is skipped when clocks go forward in ${job.zone}`,
         detail: `${skipped.map((g) => g.wall).join(', ')} does not exist on the clock. Cron implementations differ: Vixie and cronie run it right after the change, Kubernetes CronJob and most libraries skip it.`,
-        fix: 'Move it outside 01:00 to 03:00 local time, or schedule it in UTC.',
+        fix: 'Move it out of the hour that changes, or schedule it in UTC.',
         line: job.line,
       })
     if (doubled.length)
@@ -75,7 +97,7 @@ export function findings(jobs: Job[], runs: Runs[]): Finding[] {
         level: 'misses',
         title: `${job.name} can run twice when clocks go back in ${job.zone}`,
         detail: `${doubled.map((g) => g.wall).join(', ')} happens twice. Some schedulers run the job both times, which is a problem for anything that is not safe to repeat.`,
-        fix: 'Move it outside 01:00 to 03:00 local time, schedule it in UTC, or make the job safe to run twice.',
+        fix: 'Move it out of the hour that changes, schedule it in UTC, or make the job safe to run twice.',
         line: job.line,
       })
     if (ored(job.cron))
@@ -101,7 +123,7 @@ export function findings(jobs: Job[], runs: Runs[]): Finding[] {
         })
     }
   })
-  for (const p of peaks(jobs, runs).filter((x) => x.jobs.length >= PEAK_JOBS && x.weight >= PEAK_WEIGHT).slice(0, 5))
+  for (const p of crowds.filter(isCrowd).slice(0, 5))
     out.push({
       id: 'peak',
       level: 'clash',

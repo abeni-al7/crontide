@@ -3,6 +3,8 @@
 
 export interface Shared {
   text: string
+  /** The year that was checked. */
+  year?: number
 }
 
 export const SHARE_LIMIT = 8_000
@@ -26,14 +28,14 @@ export async function toFragment(inputs: Shared): Promise<string> {
 
 export async function fromFragment(hash: string): Promise<Shared | null> {
   const m = /^#?k=([A-Za-z0-9_-]+)$/.exec(hash)
-  if (!m) return null
+  if (!m || m[1]!.length > SHARE_LIMIT) return null
   try {
     const bytes = await pipe(unb64url(m[1]!), new DecompressionStream('deflate-raw'))
     if (bytes.length > 400_000) return null
     const v = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
     const str = (x: unknown) => typeof x === 'string'
     if (!v || !str(v.text)) return null
-    return { text: v.text }
+    return Number.isInteger(v.year) && v.year >= 1970 && v.year <= 2100 ? { text: v.text, year: v.year } : { text: v.text }
   } catch {
     return null
   }

@@ -32,6 +32,8 @@ export function yearOfRuns(c: Cron, zone: string, year: number): Runs {
   let capped = false
   const hours = [...c.hour.values].sort((a, b) => a - b)
   const minutes = [...c.minute.values].sort((a, b) => a - b)
+  // A job that runs every hour keeps its rhythm through a clock change: no run is lost or repeated.
+  const everyHour = hours.length === 24
   for (let d = Date.UTC(year, 0, 1); d < Date.UTC(year + 1, 0, 1); d += 86_400_000) {
     const date = new Date(d)
     const [month, day, dow] = [date.getUTCMonth() + 1, date.getUTCDate(), date.getUTCDay()]
@@ -40,15 +42,18 @@ export function yearOfRuns(c: Cron, zone: string, year: number): Runs {
     for (const hour of hours)
       for (const minute of minutes) {
         const hits = instants({ year, month, day, hour, minute }, zone)
-        const wall = `${year}-${pad(month)}-${pad(day)} ${pad(hour)}:${pad(minute)}`
-        if (hits.length === 0) gaps.push({ wall, kind: 'skipped', at: [] })
-        if (hits.length === 2) gaps.push({ wall, kind: 'doubled', at: hits })
+        if (hits.length !== 1 && !everyHour) gaps.push({ wall: `${year}-${pad(month)}-${pad(day)} ${pad(hour)}:${pad(minute)}`, kind: hits.length ? 'doubled' : 'skipped', at: hits })
         at.push(...hits)
         if (at.length >= RUN_CAP) {
           capped = true
-          return { at: at.sort((a, b) => a - b), gaps, days, capped }
+          return { at: ascending(at), gaps, days, capped }
         }
       }
   }
-  return { at: at.sort((a, b) => a - b), gaps, days, capped }
+  return { at: ascending(at), gaps, days, capped }
+}
+
+/** Runs come out in order except around a doubled hour, so most years need no sort. */
+function ascending(at: number[]): number[] {
+  return at.some((t, i) => i > 0 && t < at[i - 1]!) ? at.sort((a, b) => a - b) : at
 }

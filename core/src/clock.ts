@@ -40,16 +40,56 @@ export function offsetAt(t: number, zone: string): number {
   return Math.round((Date.UTC(w.year, w.month - 1, w.day, w.hour, w.minute) - Math.floor(t / 60_000) * 60_000) / 60_000)
 }
 
+export interface Transition {
+  /** The first instant with the new offset. */
+  at: number
+  /** Offsets from UTC in minutes, before and after. */
+  before: number
+  after: number
+}
+
+const DAY = 86_400_000
+const tables = new Map<string, { start: number; transitions: Transition[] }>()
+
+/** Every offset change in a zone around a year. Asking Intl is slow, so this is found once per zone and year. */
+export function transitions(zone: string, year: number): Transition[] {
+  return table(zone, year).transitions
+}
+
+function table(zone: string, year: number) {
+  const key = `${zone} ${year}`
+  let t = tables.get(key)
+  if (t) return t
+  t = { start: 0, transitions: [] }
+  const from = Date.UTC(year, 0, 1) - 2 * DAY
+  const to = Date.UTC(year + 1, 0, 1) + 2 * DAY
+  let before = offsetAt(from, zone)
+  t.start = before
+  for (let d = from; d < to; d += DAY) {
+    const after = offsetAt(d + DAY, zone)
+    if (after === before) continue
+    let [lo, hi] = [d, d + DAY]
+    while (hi - lo > 60_000) {
+      const mid = lo + Math.floor((hi - lo) / 120_000) * 60_000
+      if (offsetAt(mid, zone) === before) lo = mid
+      else hi = mid
+    }
+    t.transitions.push({ at: hi, before, after })
+    before = after
+  }
+  tables.set(key, t)
+  return t
+}
+
 /** Every instant at which the zone's clock shows this wall time: zero, one or two. */
 export function instants(w: Wall, zone: string): number[] {
   const naive = Date.UTC(w.year, w.month - 1, w.day, w.hour, w.minute)
-  // The offsets in force a day either side cover any transition near this wall time.
-  const offsets = new Set([offsetAt(naive - 86_400_000, zone), offsetAt(naive, zone), offsetAt(naive + 86_400_000, zone)])
+  const { start, transitions: ts } = table(zone, w.year)
   const out: number[] = []
-  for (const off of offsets) {
-    const t = naive - off * 60_000
-    const back = wallAt(t, zone)
-    if (back.year === w.year && back.month === w.month && back.day === w.day && back.hour === w.hour && back.minute === w.minute && !out.includes(t)) out.push(t)
+  // Each stretch between changes has one offset; the wall time happens in a stretch when its instant falls inside.
+  for (let i = 0; i <= ts.length; i++) {
+    const t = naive - (i ? ts[i - 1]!.after : start) * 60_000
+    if ((i === 0 || t >= ts[i - 1]!.at) && (i === ts.length || t < ts[i]!.at)) out.push(t)
   }
-  return out.sort((a, b) => a - b)
+  return out
 }

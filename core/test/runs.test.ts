@@ -32,3 +32,18 @@ describe('a year of runs', () => {
     expect(r.gaps.filter((g) => g.kind === 'doubled')).toEqual([])
   })
 })
+
+describe('clock changes and frequent jobs', () => {
+  it('does not call an hourly job skipped or doubled: its rhythm carries on', () => {
+    const r = yearOfRuns(parseCron('*/10 * * * *'), 'Europe/Berlin', 2027)
+    expect(r.gaps).toEqual([])
+    expect(r.at.length).toBe(365 * 144)
+    expect(r.at.every((t, i) => i === 0 || t - r.at[i - 1]! === 600_000)).toBe(true)
+  })
+
+  it('lays out an every-minute year quickly', () => {
+    const start = performance.now()
+    expect(yearOfRuns(parseCron('* * * * *'), 'America/New_York', 2027).at.length).toBe(525_600)
+    expect(performance.now() - start).toBeLessThan(3000)
+  })
+})

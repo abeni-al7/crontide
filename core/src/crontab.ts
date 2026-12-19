@@ -35,6 +35,7 @@ export function readCrontab(text: string, defaultZone = 'UTC'): { jobs: Job[]; p
   const problems: Problem[] = []
   if (text.length > INPUT_LIMIT) return { jobs, problems: [{ line: 1, message: `The crontab is over ${INPUT_LIMIT / 1000} KB.` }] }
   let zone = defaultZone
+  let full = false
   text.replace(/\r/g, '').split('\n').forEach((raw, i) => {
     const line = i + 1
     const trimmed = raw.trim()
@@ -47,7 +48,8 @@ export function readCrontab(text: string, defaultZone = 'UTC'): { jobs: Job[]; p
     }
     if (/^[A-Za-z_][A-Za-z0-9_]*\s*=/.test(trimmed)) return
     if (jobs.length >= JOB_LIMIT) {
-      if (jobs.length === JOB_LIMIT) problems.push({ line, message: `Only the first ${JOB_LIMIT} jobs are checked.` })
+      if (!full) problems.push({ line, message: `A crontab can hold up to ${JOB_LIMIT} jobs here; split it to check the rest.` })
+      full = true
       return
     }
     const [body, note = ''] = splitNote(trimmed)
