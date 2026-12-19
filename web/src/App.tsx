@@ -5,7 +5,7 @@ import { CrontabPanel, ProblemList } from './components/CrontabPanel.tsx'
 import { Lights } from './components/Lights.tsx'
 import { ExplainPanel, SharePanel } from './components/Panels.tsx'
 import { Crowds, Findings, VerdictBand } from './components/Readings.tsx'
-import { startYear } from './lib/view.ts'
+import { scrollToElement, startYear } from './lib/view.ts'
 
 const FIRST = EXAMPLES[0]!
 const THIS_YEAR = new Date().getUTCFullYear()
@@ -25,6 +25,7 @@ export function App() {
   const [tab, setTab] = useState<'share' | 'explain'>('share')
   const [menu, setMenu] = useState(false)
   const [loadError, setLoadError] = useState('')
+  const menuButton = useRef<HTMLButtonElement>(null)
   const tabsRef = useRef<HTMLElement>(null)
   const editor = useRef<HTMLTextAreaElement>(null)
 
@@ -67,7 +68,11 @@ export function App() {
 
   const cite = useCallback((n: number) => {
     setLit(n)
-    requestAnimationFrame(() => document.getElementById(`finding-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`finding-${n}`)
+      el?.focus({ preventScroll: true })
+      scrollToElement(el, 'center')
+    })
   }, [])
 
   const goToLine = (line: number) => {
@@ -78,12 +83,12 @@ export function App() {
     el.focus({ preventScroll: true })
     el.setSelectionRange(start, start + (lines[line - 1]?.length ?? 0))
     el.scrollTop = Math.max(0, (line - 4) * parseFloat(getComputedStyle(el).lineHeight))
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    scrollToElement(el, 'center')
   }
 
   const openTab = (t: 'share' | 'explain') => {
     setTab(t)
-    tabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrollToElement(tabsRef.current, 'start')
   }
 
   const example = EXAMPLES.find((e) => e.id === exampleId)
@@ -102,11 +107,17 @@ export function App() {
         <p className="tagline">A year of your cron jobs, checked</p>
         <nav className="topbar-actions" aria-label="Page actions">
           <div className="menu-wrap">
-            <button type="button" className="btn btn-bar" aria-expanded={menu} aria-haspopup="true" onClick={() => setMenu((m) => !m)}>
+            <button ref={menuButton} type="button" className="btn btn-bar" aria-expanded={menu} aria-haspopup="true" onClick={() => setMenu((m) => !m)}>
               Examples <ChevronDown size={16} aria-hidden="true" />
             </button>
             {menu && (
-              <ul className="menu" onKeyDown={(e) => e.key === 'Escape' && setMenu(false)}>
+              <ul className="menu" 
+                onKeyDown={(e) => {
+                  if (e.key !== 'Escape') return
+                  setMenu(false)
+                  menuButton.current?.focus()
+                }}
+              >
                 {EXAMPLES.map((e) => (
                   <li key={e.id}>
                     <button type="button" onClick={() => openExample(e.id)} autoFocus={e.id === FIRST.id}>
@@ -142,15 +153,25 @@ export function App() {
           )}
           {has && (
             <section className="panel tabs" ref={tabsRef} aria-label="Share and explain">
-              <div className="tablist" role="tablist">
-                <button type="button" role="tab" aria-selected={tab === 'share'} className={tab === 'share' ? 'is-on' : ''} onClick={() => setTab('share')}>
-                  Share
-                </button>
-                <button type="button" role="tab" aria-selected={tab === 'explain'} className={tab === 'explain' ? 'is-on' : ''} onClick={() => setTab('explain')}>
-                  Explain
-                </button>
+              <div
+                className="tablist"
+                role="tablist"
+                onKeyDown={(e) => {
+                  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+                  const t = tab === 'share' ? 'explain' : 'share'
+                  setTab(t)
+                  document.getElementById(`tab-${t}`)?.focus()
+                }}
+              >
+                {(['share', 'explain'] as const).map((t) => (
+                  <button key={t} id={`tab-${t}`} type="button" role="tab" aria-selected={tab === t} aria-controls="tab-panel" tabIndex={tab === t ? 0 : -1} className={tab === t ? 'is-on' : ''} onClick={() => setTab(t)}>
+                    {t === 'share' ? 'Share' : 'Explain'}
+                  </button>
+                ))}
               </div>
-              {tab === 'share' ? <SharePanel inputs={inputs} /> : <ExplainPanel report={report} onFinding={cite} />}
+              <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+                {tab === 'share' ? <SharePanel inputs={inputs} /> : <ExplainPanel report={report} onFinding={cite} />}
+              </div>
             </section>
           )}
         </div>

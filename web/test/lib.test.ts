@@ -70,3 +70,8 @@ describe('explain', () => {
     expect(citations('[F2] and F99', server.findings.length)).toEqual({ known: [2], unknown: [99] })
   })
 })
+
+it('draws a day with several runs apart from a day with one', () => {
+  const sync = server.jobs.findIndex((j) => j.name === 'sync-inventory.sh')
+  expect(new Set(yearDays(server.jobs[sync]!, server.runs[sync]!, 2027))).toEqual(new Set(['many']))
+})

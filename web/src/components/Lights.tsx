@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { describe, type Job, type Report, type Runs } from '@crontide/core'
-import { count, findingsFor, longDate, nights, stripLayout, yearDays, type DayKind, type Night } from '../lib/view.ts'
+import { describe, longDate, type Job, type Report, type Runs } from '@crontide/core'
+import { count, findingsFor, nights, stripLayout, yearDays, type DayKind, type Night } from '../lib/view.ts'
 
 const STRIP = 26
 const LABEL = 15
@@ -25,6 +25,13 @@ export function Lights({ report, onFinding, onLine }: { report: Report; onFindin
       </h2>
       <Legend kinds={kinds} />
       <div className="lights-box" ref={box}>
+        <p className="light-heads" aria-hidden="true">
+          <span>No.</span>
+          <span>Job and schedule</span>
+          <span>When it runs</span>
+          <span>Runs</span>
+          <span>Remarks</span>
+        </p>
         <ol className="lights">
           {report.jobs.map((job, k) => (
             <Light key={k} n={k + 1} job={job} runs={report.runs[k]!} days={drawn[k]!} year={report.year} width={width} cites={findingsFor(job, report)} onFinding={onFinding} onLine={onLine} />
@@ -36,7 +43,8 @@ export function Lights({ report, onFinding, onLine }: { report: Report; onFindin
 }
 
 const LEGEND: [DayKind, string][] = [
-  ['run', 'A day it runs'],
+  ['run', 'A day with one run'],
+  ['many', 'A day with several runs'],
   ['either', 'Matches only one of its two day fields'],
   ['skipped', 'A run is skipped'],
   ['doubled', 'A run can happen twice'],
@@ -48,7 +56,7 @@ function Legend({ kinds }: { kinds: Set<DayKind> }) {
       {LEGEND.filter(([k]) => kinds.has(k)).map(([k, label]) => (
         <li key={k}>
           <svg width="10" height={STRIP} aria-hidden="true">
-            <Mark kind={k} x={4} scale={2} />
+            <Mark kind={k} x={k === 'many' ? 0 : 4} scale={k === 'many' ? 10 : 2} />
           </svg>
           {label}
         </li>
@@ -61,6 +69,7 @@ function Legend({ kinds }: { kinds: Set<DayKind> }) {
 function Mark({ kind, x, scale }: { kind: DayKind; x: number; scale: number }) {
   if (kind === 'none') return null
   if (kind === 'run') return <rect className="m-run" x={x} y={5} width={scale - 1} height={STRIP - 9} />
+  if (kind === 'many') return <rect className="m-run" x={x} y={5} width={scale} height={STRIP - 9} />
   if (kind === 'either') return <rect className="m-run" x={x} y={STRIP - 10} width={scale - 1} height={6} />
   if (kind === 'skipped') return <rect className="m-skipped" x={x - 2.5} y={1.5} width={6} height={STRIP - 3} />
   return (
@@ -135,7 +144,7 @@ function Light({ n, job, runs, days, year, width, cites, onFinding, onLine }: Li
 function summary(job: Job, runs: Runs, days: DayKind[]): string {
   const on = days.filter((d) => d !== 'none').length
   const gaps = runs.gaps.map((g) => `${g.kind} on ${longDate(g.wall.slice(0, 10))}`)
-  return `${job.name} runs on ${on} days of the year${gaps.length ? `; ${[...new Set(gaps)].join(', ')}` : ''}.`
+  return `${job.name} runs on ${on} days of the year${days.includes('many') ? ', several times a day' : ''}${gaps.length ? `; ${[...new Set(gaps)].join(', ')}` : ''}.`
 }
 
 function Strip({ days, year, width, label }: { days: DayKind[]; year: number; width: number; label: string }) {
@@ -178,7 +187,7 @@ function NightFigure({ night, zone }: { night: Night; zone: string }) {
   return (
     <figure className="night">
       <figcaption>
-        <strong>{longDate(night.date)}</strong> {text}
+        <strong className="mono">{longDate(night.date)}</strong> {text}
       </figcaption>
       <svg viewBox={`0 0 ${W} 74`} width={W} height={74} role="img" aria-label={`${zone}, ${longDate(night.date)}: the clock goes ${night.forward ? 'forward' : 'back'} ${night.shift} minutes, so ${text}.`}>
         <line className="night-axis" x1={x(night.from)} x2={x(night.to)} y1={44.5} y2={44.5} />

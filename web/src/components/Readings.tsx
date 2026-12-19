@@ -1,5 +1,5 @@
-import { PEAK_JOBS, PEAK_WEIGHT, VERDICT_TEXT, isCrowd, type Report } from '@crontide/core'
-import { count, grade, longDate } from '../lib/view.ts'
+import { PEAK_JOBS, PEAK_WEIGHT, VERDICT_TEXT, isCrowd, longDate, verdictLine, type Report } from '@crontide/core'
+import { count, grade } from '../lib/view.ts'
 import { Coded } from './Coded.tsx'
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
@@ -12,7 +12,7 @@ export function VerdictBand({ report }: { report: Report }) {
     <section className={`panel verdict is-${report.verdict}`} aria-labelledby="verdict-h">
       <div className="verdict-text">
         <h2 id="verdict-h">{v.title}</h2>
-        <p>{v.line}</p>
+        <p>{verdictLine(report)}</p>
       </div>
       <dl className="verdict-facts">
         <div>
@@ -21,7 +21,7 @@ export function VerdictBand({ report }: { report: Report }) {
         </div>
         <div>
           <dt>Clock changes that touch a run</dt>
-          <dd className="mono">{dates.length ? dates.slice(0, 2).map(longDate).join(', ') + (dates.length > 2 ? ` and ${dates.length - 2} more` : '') : 'none'}</dd>
+          <dd className="mono">{dates.length ? dates.slice(0, 2).map((d) => longDate(d)).join(', ') + (dates.length > 2 ? ` and ${dates.length - 2} more` : '') : 'none'}</dd>
         </div>
         <div>
           <dt>Findings</dt>
@@ -44,7 +44,8 @@ export function Crowds({ report }: { report: Report }) {
           <thead>
             <tr>
               <th scope="col">UTC</th>
-              <th scope="col">Jobs that start together</th>
+              <th scope="col">Jobs that start together, at the worst</th>
+              <th scope="col">Days</th>
               <th scope="col">Weight</th>
             </tr>
           </thead>
@@ -53,6 +54,7 @@ export function Crowds({ report }: { report: Report }) {
               <tr key={p.minute}>
                 <td className="mono">{hhmm(p.minute)}</td>
                 <td>{p.jobs.map((j) => j.name).join(', ')}</td>
+                <td className="mono">{p.worstDays}</td>
                 <td className="mono">{p.weight}</td>
               </tr>
             ))}
@@ -75,16 +77,20 @@ export function Findings({ report, lit, onLine }: { report: Report; lit: number 
       {!report.findings.length && <p className="panel-intro">Nothing to fix in {report.year}. Check again when you add a job or change a zone.</p>}
       <ol className="findings">
         {report.findings.map((f, i) => (
-          <li key={i} id={`finding-${i + 1}`} className={`finding${lit === i + 1 ? ' is-lit' : ''}`}>
+          <li key={i} id={`finding-${i + 1}`} tabIndex={-1} className={`finding${lit === i + 1 ? ' is-lit' : ''}`}>
             <p className="finding-head">
               <span className="finding-n mono">F{i + 1}</span>
               <span className={`grade grade-${f.level}`}>{grade(f)}</span>
-              <button type="button" className="line-btn mono" onClick={() => onLine(f.line)}>
-                line {f.line}
-              </button>
+              {(f.lines ?? [f.line]).map((line) => (
+                <button key={line} type="button" className="line-btn mono" onClick={() => onLine(line)}>
+                  line {line}
+                </button>
+              ))}
             </p>
             <h3 className="finding-title">{f.title}</h3>
-            <p className="finding-why">{f.detail}</p>
+            <p className="finding-why">
+              <Coded text={f.detail} />
+            </p>
             <p className="finding-fix">
               <strong>Fix.</strong> <Coded text={f.fix} />
             </p>

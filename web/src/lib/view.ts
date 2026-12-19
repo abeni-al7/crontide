@@ -6,13 +6,14 @@ const DAY = 86_400_000
 const HOUR = 3_600_000
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-/** none: no run. run: runs. either: matched only one of two day fields. skipped, doubled: touched by a clock change. */
-export type DayKind = 'none' | 'run' | 'either' | 'skipped' | 'doubled'
+/** none: no run. run: runs once. many: runs several times. either: matched only one of two day fields. skipped, doubled: touched by a clock change. */
+export type DayKind = 'none' | 'run' | 'many' | 'either' | 'skipped' | 'doubled'
 
 /** One entry per calendar day of the year, in the job's own zone. */
 export function yearDays(job: Job, runs: Runs, year: number): DayKind[] {
   const gaps = new Map(runs.gaps.map((g) => [g.wall.slice(0, 10), g.kind]))
   const both = ored(job.cron)
+  const usual: DayKind = job.cron.hour.values.size * job.cron.minute.values.size > 1 ? 'many' : 'run'
   const out: DayKind[] = []
   for (let t = Date.UTC(year, 0, 1); t < Date.UTC(year + 1, 0, 1); t += DAY) {
     const d = new Date(t)
@@ -20,7 +21,7 @@ export function yearDays(job: Job, runs: Runs, year: number): DayKind[] {
     const [dom, dow] = [d.getUTCDate(), d.getUTCDay()]
     if (gap) out.push(gap)
     else if (!dayMatches(job.cron, dom, d.getUTCMonth() + 1, dow)) out.push('none')
-    else out.push(both && !(job.cron.dom.values.has(dom) && job.cron.dow.values.has(dow)) ? 'either' : 'run')
+    else out.push(both && !(job.cron.dom.values.has(dom) && job.cron.dow.values.has(dow)) ? 'either' : usual)
   }
   return out
 }
@@ -82,11 +83,6 @@ export function nights(job: Job, runs: Runs, year: number): Night[] {
   })
 }
 
-export function longDate(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number)
-  return `${d} ${MONTHS[m! - 1]} ${y}`
-}
-
 export const count = (n: number) => n.toLocaleString('en-US')
 
 /** Finding numbers (from 1) that concern a job, shared crowds included. */
@@ -102,4 +98,9 @@ export function grade(f: Finding): string {
 /** The year to open with: this one, or the next when little of this one is left. */
 export function startYear(now: Date): number {
   return now.getUTCFullYear() + (now.getUTCMonth() >= 9 ? 1 : 0)
+}
+
+/** Scrolls below the sticky header, and without animation for readers who ask for less motion. */
+export function scrollToElement(el: Element | null | undefined, block: ScrollLogicalPosition): void {
+  el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block })
 }
