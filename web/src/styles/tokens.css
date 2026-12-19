@@ -1,0 +1,36 @@
+:root {
+  /* The printed list of lights: chart-blue paper, white sheets, ink. */
+  --ground: #e9eef2;
+  --sheet: #fbfcfd;
+  --sheet-2: #f0f4f7;
+  --paper: #ffffff;
+  --rule: #bfcad3;
+  --rule-2: #dde4ea;
+
+  --ink: #16232e;
+  --ink-2: #41515f;
+  --ink-3: #586977;
+
+  /* The header band. */
+  --shell: #16232e;
+  --shell-2: #2a3a48;
+  --shell-tint: #dfe7ed;
+  --on-shell: #f0f4f7;
+  --on-shell-2: #b3c1cc;
+
+  /* Red sector: runs that will not happen as expected. Green sector: a job that runs clean. */
+  --red: #b3261e;
+  --green: #2f6b3f;
+
+  --sans: 'Familjen Grotesk', system-ui, sans-serif;
+  --mono: 'Sometype Mono', ui-monospace, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

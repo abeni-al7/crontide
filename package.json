@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "core"
+    "core",
+    "web"
   ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
