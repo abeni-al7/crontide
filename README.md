@@ -23,7 +23,7 @@ Findings, each with the line it comes from and a fix:
 | --- | --- |
 | A server crontab with the usual traps | The 02:30 Berlin backup is skipped on 28 March 2027 and can run twice on 31 October. The "first Monday" report runs on 124 days. Four jobs start together at 00:00 UTC, and a 15-minute sync runs every 10 minutes. |
 | The same jobs, fixed | The backup runs in UTC, the midnight jobs are spread out, the report checks the date itself and the sync has room to finish. No findings. |
-| Teams in three zones | Three digests at 09:00 New York, 14:00 London and 19:30 Kolkata look unrelated and all start at 14:00 UTC for most of the year. |
+| Teams in three zones | Three digests at 09:00 New York, 14:00 London and 19:30 Kolkata look unrelated, and in winter all start at 14:00 UTC. |
 
 ## Use it
 

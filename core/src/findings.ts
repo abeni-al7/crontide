@@ -20,8 +20,13 @@ export interface Finding {
 export interface Peak {
   /** Minute of the day in UTC, 0..1439. */
   minute: number
+  /** The jobs on the worst day, and their combined weight. */
   jobs: Job[]
   weight: number
+  /** Days of the year with that worst weight. */
+  worstDays: number
+  /** Days of the year on which this minute is a crowd at all. */
+  crowdedDays: number
 }
 
 export const PEAK_WEIGHT = 5
@@ -50,14 +55,21 @@ export function peaks(jobs: Job[], runs: Runs[]): Peak[] {
     }
   })
   const worst = new Map<number, number>()
+  const worstDays = new Map<number, number>()
+  const crowdedDays = new Map<number, number>()
+  const add = (m: Map<number, number>, k: number) => m.set(k, (m.get(k) ?? 0) + 1)
   for (let i = 0; i < size; i++) {
     if (count[i]! < 2) continue
     const minute = (base / MINUTE + i) % 1440
     const prev = worst.get(minute)
-    if (prev === undefined || weight[i]! > weight[prev]!) worst.set(minute, i)
+    if (prev === undefined || weight[i]! > weight[prev]!) {
+      worst.set(minute, i)
+      worstDays.set(minute, 1)
+    } else if (weight[i] === weight[prev]) add(worstDays, minute)
+    if (count[i]! >= PEAK_JOBS && weight[i]! >= PEAK_WEIGHT) add(crowdedDays, minute)
   }
   return [...worst]
-    .map(([minute, i]) => ({ minute, jobs: jobs.filter((_, k) => includes(runs[k]!.at, base + i * MINUTE)), weight: weight[i]! }))
+    .map(([minute, i]) => ({ minute, jobs: jobs.filter((_, k) => includes(runs[k]!.at, base + i * MINUTE)), weight: weight[i]!, worstDays: worstDays.get(minute)!, crowdedDays: crowdedDays.get(minute) ?? 0 }))
     .sort((a, b) => b.weight - a.weight || a.minute - b.minute)
 }
 
@@ -76,6 +88,23 @@ function includes(at: number[], t: number): boolean {
 /** Findings show the strongest few crowds; the rest are in the report. */
 export const isCrowd = (p: Peak) => p.jobs.length >= PEAK_JOBS && p.weight >= PEAK_WEIGHT
 
+const dayCount = (n: number) => (n === 1 ? '1 day' : `${n} days`)
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** "2027-03-28 02:30" as "28 Mar 2027 02:30". */
+export function longDate(wall: string): string {
+  const [date, time] = wall.split(' ')
+  const [y, m, d] = date!.split('-').map(Number)
+  return `${d} ${MONTHS[m! - 1]} ${y}${time ? ` ${time}` : ''}`
+}
+
+/** A job that runs every few minutes inside the changing hour has many such times; name a few. */
+function walls(gaps: { wall: string }[]): string {
+  const named = gaps.slice(0, 3).map((g) => `\`${longDate(g.wall)}\``).join(', ')
+  return gaps.length > 3 ? `${named} and ${gaps.length - 3} more` : named
+}
+
 export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs, runs)): Finding[] {
   const out: Finding[] = []
   jobs.forEach((job, k) => {
@@ -89,7 +118,7 @@ export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs,
         id: 'skipped',
         level: 'misses',
         title: `${job.name} is skipped when clocks go forward in ${job.zone}`,
-        detail: `${skipped.map((g) => g.wall).join(', ')} does not exist on the clock. Cron implementations differ: Vixie and cronie run it right after the change, Kubernetes CronJob and most libraries skip it.`,
+        detail: `${walls(skipped)} ${skipped.length > 1 ? 'do' : 'does'} not exist on the clock. Cron implementations differ: Vixie and cronie run it right after the change, Kubernetes CronJob and most libraries skip it.`,
         fix: 'Move it out of the hour that changes, or schedule it in UTC.',
         line: job.line,
       })
@@ -98,7 +127,7 @@ export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs,
         id: 'doubled',
         level: 'misses',
         title: `${job.name} can run twice when clocks go back in ${job.zone}`,
-        detail: `${doubled.map((g) => g.wall).join(', ')} happens twice. Some schedulers run the job both times, which is a problem for anything that is not safe to repeat.`,
+        detail: `${walls(doubled)} ${doubled.length > 1 ? 'happen' : 'happens'} twice. Some schedulers run the job both times, which is a problem for anything that is not safe to repeat.`,
         fix: 'Move it out of the hour that changes, schedule it in UTC, or make the job safe to run twice.',
         line: job.line,
       })
@@ -130,7 +159,7 @@ export function findings(jobs: Job[], runs: Runs[], crowds: Peak[] = peaks(jobs,
       id: 'peak',
       level: 'clash',
       title: `${p.jobs.length} jobs start together at ${hhmm(p.minute)} UTC`,
-      detail: `${p.jobs.map((j) => j.name).join(', ')} start in the same minute, with a combined weight of ${p.weight}.`,
+      detail: `${p.jobs.map((j) => j.name).join(', ')} start in the same minute on ${dayCount(p.worstDays)}, with a combined weight of ${p.weight}.${p.crowdedDays > p.worstDays ? ` A smaller crowd forms there on ${dayCount(p.crowdedDays - p.worstDays)} more.` : ''}`,
       fix: `Spread them out: move the lighter ones a few minutes later.`,
       line: p.jobs[0]!.line,
       lines: p.jobs.map((j) => j.line),

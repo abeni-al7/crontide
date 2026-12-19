@@ -44,7 +44,7 @@ CRON_TZ=UTC
   {
     id: 'zones',
     title: 'Teams in three zones',
-    story: 'Three offices each send a digest at a local time that looks different, and all three land on 14:00 UTC for most of the year. New York also rotates logs at 02:00.',
+    story: 'Three offices each send a digest at a local time that looks different, and in winter all three land on 14:00 UTC. New York also rotates logs at 02:00.',
     text: `# Morning digests per office.
 CRON_TZ=America/New_York
 0 9 * * 1-5   /opt/digest.sh --office nyc  # name=digest-nyc weight=2
